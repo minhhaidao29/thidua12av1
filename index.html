@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thi đua lớp 12 Anh 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#17233f;--mute:#5d6a86;--line:#cdd7e8;--red:#c8243b;--green:#147a49}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111827;--card:#192236;--ink:#e8edf8;--mute:#9daac6;--line:#303d59;--red:#ff7b8b;--green:#5fd39a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:16px}
+h1{font-weight:800;margin:8px 0;border-left:3px solid var(--red);padding-left:12px}
+h2{font-size:1.05rem;margin:24px 0 8px}
+nav,.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
+button{cursor:pointer;font-weight:600}
+button.on{background:var(--ink);color:var(--bg)}
+.box{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.am{color:var(--red);font-weight:800}.duong{color:var(--green);font-weight:800}
+.me{outline:2px solid var(--red);outline-offset:-2px}
+small{color:var(--mute)}
+label.row{display:flex;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}
+textarea{width:100%;height:280px}
+section{display:none}section.on{display:block}
+</style>
+</head>
+<body>
+<main>
+<h1>Thi đua lớp 12 Anh 1</h1>
+<small id="nguon"></small>
+<nav>
+<button data-t="p1" class="on">Xếp hạng</button>
+<button data-t="p2">Đi hoạt động</button>
+<button data-t="p3">Lỗi và hạng lớp</button>
+<button id="lam">Làm mới</button>
+</nav>
+
+<section id="p1" class="on">
+<div class="bar"><input id="q1" placeholder="Lọc theo tên">
+<select id="f1"><option value="">Tất cả</option><option value="am">Đang âm điểm</option><option value="0">0 điểm</option><option value="duong">Điểm dương</option></select></div>
+<div class="box" id="r1"></div>
+</section>
+
+<section id="p2">
+<div class="bar">
+<input id="ten" placeholder="Tên hoạt động"><input id="ngay" type="date">
+<select id="loai"><option value="bb">Bắt buộc (+2)</option><option value="tt">Cộng về lớp (P/N)</option><option value="cn">Cộng cá nhân (+P/bạn)</option></select>
+<input id="P" type="number" min="0" step="0.5" placeholder="Điểm P" style="width:110px">
+<input id="N" type="number" min="1" value="2" title="Số bạn đi" style="width:80px">
+<button id="boc">Bốc người đi</button>
+</div>
+<p id="kq"></p>
+<div class="box" id="ds"></div>
+<div class="bar"><button id="luu">Lưu hoạt động</button></div>
+<h2>Lịch sử hoạt động</h2>
+<div class="box" id="ls"></div>
+</section>
+
+<section id="p3">
+<div class="bar"><input id="q3" placeholder="Lọc tên hoặc loại lỗi"><select id="tuan"></select></div>
+<h2>Tổng hợp theo loại lỗi</h2><div class="box" id="loi"></div>
+<h2>Chi tiết</h2><div class="box" id="ct"></div>
+<h2>Hạng lớp toàn trường</h2>
+<div class="bar"><select id="khoi"><option value="">Tất cả khối</option><option>12</option><option>11</option><option>10</option></select></div>
+<div class="box" id="lop"></div>
+</section>
+
+</main>
+<script>
+const LOP='12 Anh 1';
+// Danh sách lớp theo đúng thứ tự STT, mỗi dòng một bạn
+const DS_LOP=`
+Nguyễn Khánh An
+Nguyễn Hà Anh
+Nguyễn Hải Anh
+Phan Minh Anh
+Lương Nguyễn Ngọc Ánh
+Ngô Diệu Châu
+Nguyễn Lê Bảo Duy
+Nguyễn Lê Phương Hà
+Đào Minh Hải
+Đào Thu Hằng
+Mao Khánh Hân
+Nguyễn Thị Hải Hiền
+Trần Phạm Khánh Hòa
+Phùng Kim Khánh
+Phạm Bảo Khoa
+Trần Ngọc Khánh Linh
+Dương Chí Long
+Trần Lê Bình Minh
+Nguyễn Hoàng Hà My
+Dương Ngọc Minh Ngân
+Phạm Thị Kim Ngân
+Trần Thảo Nguyên
+Phan Ngọc Yến Nhi
+Nguyễn Phương Oanh
+Nguyễn Đình Gia Phúc
+Nguyễn Hải Phương
+Nguyễn Minh Thông
+Nguyễn Đức Uyên Thư
+Nguyễn Minh Thư
+Trịnh Song Thư
+Đỗ Minh Tuấn
+Đào Thị Mai Uyên
+Nguyễn Hưng Việt
+`;
+// Cấu hình công khai của web trường (chỉ dùng để ĐỌC)
+const CFG={apiKey:'AIzaSyBZjf4cej0daDmPiL5JhjH_bFX7kQpKX0w',authDomain:'doanthptchuyenlequydon.firebaseapp.com',projectId:'doanthptchuyenlequydon'};
+const TT='(Tập thể lớp)';
+const chuan=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');
+const DS=DS_LOP.split('\n').map(chuan).filter(Boolean);
+const stt=t=>DS.indexOf(t)+1||'?';
+
+async function taiDuLieuTruong(){
+  const v='https://www.gstatic.com/firebasejs/10.12.0/';
+  const {initializeApp,getApps}=await import(v+'firebase-app.js');
+  const f=await import(v+'firebase-firestore.js');
+  const db=f.getFirestore(getApps()[0]||initializeApp(CFG));
+  const nam=(await f.getDoc(f.doc(db,'site','thidua'))).data()?.nienHoc||'2026-2027';
+  const lops=(await f.getDocs(f.collection(db,'thidua_lops'))).docs.map(d=>({id:d.id,ten:chuan(d.data().ten)}));
+  const lop=lops.find(l=>l.ten===LOP);
+  if(!lop) throw new Error('Không tìm thấy lớp '+LOP);
+  const [th,g]=await Promise.all([
+    f.getDoc(f.doc(db,'thidua_tonghop',nam)),
+    f.getDocs(f.query(f.collection(db,'thidua_ghi'),f.where('lopId','==',lop.id)))
+  ]);
+  const logs=g.docs.map(d=>d.data()).filter(r=>r.nienHoc===nam&&!r.daXoa).map(r=>({
+    ten:r.nhom==='NENEP_LOP'||!chuan(r.hoTen)?TT:chuan(r.hoTen),
+    nd:r.tenLoi||'',diem:Number(r.diem)||0,tuan:String(r.tuan)}));
+  return {logs,lops,tongHop:th.data()?.data||{}};
+}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+const ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const so=s=>Number(String(s).replace(',','.'))||0;
+const tron=x=>Math.round(x*100)/100;
+const mau=x=>`<span class="${x<0?'am':x>0?'duong':''}">${x>0?'+':''}${tron(x)}</span>`;
+const khop=(s,q)=>s.toLowerCase().includes(q.trim().toLowerCase());
+const bang=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">Chưa có dữ liệu phù hợp.</td></tr>`}</table>`;
+
+let D={logs:[],lops:[],tongHop:{}}, HD=doc('hd',[]), chon=new Set(), ngauNhien=new Set();
+
+function thongKe(){
+  return [...new Set([...DS_LOP.split('\n').map(chuan),...D.logs.map(l=>l.ten)])].filter(t=>t&&t!==TT).map(ten=>{
+    const l=D.logs.filter(x=>x.ten===ten);
+    const tru=l.reduce((a,x)=>a+Math.min(x.diem,0),0), cong=l.reduce((a,x)=>a+Math.max(x.diem,0),0);
+    const hd=HD.filter(h=>h.ds.includes(ten));
+    return {ten,stt:stt(ten),l,tru,cong,tong:cong+tru,du:tron(cong+tru+hd.reduce((a,h)=>a+h.diem,0)),lan:hd.length};
+  });
+}
+const uuTien=()=>thongKe().sort((a,b)=>a.du-b.du||a.lan-b.lan||a.stt-b.stt);
+
+function trang1(){
+  const f=$('f1').value;
+  const rows=thongKe().sort((a,b)=>a.tong-b.tong||a.stt-b.stt)
+    .map((s,i)=>({...s,hang:i+1}))
+    .filter(s=>khop(s.ten,$('q1').value)&&(!f||(f==='am'?s.tong<0:f==='duong'?s.tong>0:s.tong===0)))
+    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(s.ten)}</summary>${s.l.map(x=>`<small>Tuần ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
+  $('r1').innerHTML=bang(['Hạng','STT','Họ và tên','Trừ','Cộng','Tổng','Lượt ghi'],rows);
+}
+
+function moiBan(){
+  const t=$('loai').value, P=so($('P').value);
+  if(t==='bb') return 2;
+  if(t==='cn') return P;
+  return tron(Math.max(P/(chon.size||1),2));
+}
+
+function trang2(){
+  $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(s.ten)} ${ngauNhien.has(s.ten)?'<small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>đã đi ${s.lan}</small></span></label>`).join('');
+  $('kq').textContent=chon.size?`Đã chọn ${chon.size} bạn, mỗi bạn được +${moiBan()} điểm.`:'Nhập số bạn đi rồi bấm Bốc người đi. Bạn có thể tích hoặc bỏ tích để đổi người.';
+  $('ls').innerHTML=bang(['Ngày','Hoạt động','Người đi','Điểm/bạn',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(esc).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">Xoá</button></td></tr>`));
+}
+
+function trang3(){
+  const q=$('q3').value, w=$('tuan').value;
+  const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q)));
+  const g={};
+  l.forEach(x=>{g[x.nd]??={n:0,d:0};g[x.nd].n++;g[x.nd].d+=x.diem});
+  $('loi').innerHTML=bang(['Loại lỗi','Số lần','Điểm trừ'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
+  $('ct').innerHTML=bang(['Họ và tên','Lỗi','Tuần','Điểm'],l.map(x=>`<tr><td>${esc(x.ten)}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
+  const k=$('khoi').value;
+  const c=D.lops.map(l=>{
+    let cong=0,tru=0;
+    Object.entries(D.tongHop[l.id]||{}).forEach(([t,v])=>{if(!w||t==='t'+w){cong+=+v.cong||0;tru+=+v.tru||0}});
+    return {lop:l.ten,cong,tru,tong:cong+tru};
+  }).sort((a,b)=>b.tong-a.tong).filter(x=>x.lop.startsWith(k));
+  $('lop').innerHTML=bang(['Hạng','Lớp','Cộng','Trừ','Tổng'],c.map(x=>`<tr class="${x.lop===LOP?'me':''}"><td>${c.findIndex(y=>y.tong===x.tong)+1}</td><td>${esc(x.lop)}</td><td>${tron(x.cong)}</td><td>${tron(x.tru)}</td><td>${mau(x.tong)}</td></tr>`));
+}
+
+function ve(){
+  const cu=$('tuan').value;
+  $('tuan').innerHTML='<option value="">Cả năm</option>'+[...new Set([...D.logs.map(x=>x.tuan),...Object.values(D.tongHop).flatMap(o=>Object.keys(o).map(k=>k.slice(1)))])].sort((a,b)=>a-b).map(t=>`<option value="${esc(t)}">Tuần ${esc(t)}</option>`).join('');
+  $('tuan').value=cu;
+  trang1();trang2();trang3();
+}
+
+document.querySelector('nav').onclick=e=>{
+  const t=e.target.dataset.t; if(!t) return;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+};
+$('q1').oninput=$('f1').onchange=trang1;
+$('q3').oninput=$('tuan').onchange=$('khoi').onchange=trang3;
+$('loai').onchange=$('P').oninput=trang2;
+
+$('boc').onclick=()=>{
+  const n=Math.max(1,so($('N').value)), all=uuTien();
+  const viPham=all.filter(s=>s.du<0).slice(0,n);
+  const conLai=all.filter(s=>s.du>=0).map(s=>[Math.random(),s.ten]).sort((a,b)=>a[0]-b[0]).slice(0,n-viPham.length).map(x=>x[1]);
+  ngauNhien=new Set(conLai);
+  chon=new Set([...viPham.map(s=>s.ten),...conLai]);
+  trang2();
+};
+$('ds').onchange=e=>{e.target.checked?chon.add(e.target.value):chon.delete(e.target.value);trang2()};
+$('luu').onclick=()=>{
+  const ten=$('ten').value.trim();
+  if(!ten||!chon.size||($('loai').value!=='bb'&&!so($('P').value))){$('kq').textContent='Cần có tên hoạt động, người đi và điểm P (nếu không phải hoạt động bắt buộc).';return}
+  HD.unshift({ten,ngay:$('ngay').value,ds:[...chon],diem:moiBan()});
+  ghi('hd',HD);chon.clear();ngauNhien.clear();$('ten').value='';trang2();
+};
+$('ls').onclick=e=>{
+  const i=e.target.dataset.xoa;
+  if(i!==undefined&&confirm('Xoá hoạt động này?')){HD.splice(i,1);ghi('hd',HD);trang2()}
+};
+// Lưu tạm 10 phút để không làm tốn hạn mức đọc của web trường
+async function nap(ep){
+  const c=doc('cache',null), con=c&&Date.now()-c.t<(ep?6e4:6e5);
+  $('nguon').textContent='Đang tải dữ liệu từ web trường…';
+  try{
+    D=con?c.d:await taiDuLieuTruong();
+    if(!con) ghi('cache',{t:Date.now(),d:D});
+    $('nguon').textContent='Dữ liệu web trường, lấy lúc '+new Date(con?c.t:Date.now()).toLocaleString('vi-VN');
+  }catch(e){
+    if(c) D=c.d;
+    $('nguon').textContent='Không tải được dữ liệu: '+e.message+(c?' (đang hiện bản lưu cũ)':'');
+  }
+  ve();
+}
+$('lam').onclick=()=>nap(true);
+nap();
+</script>
+</body>
+</html>
