@@ -47,6 +47,9 @@ footer b{font-size:1.2rem}
 .f-ct{display:flex;align-items:center;gap:12px}.f-ct ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
 .f-btn{width:44px;height:44px;border-radius:50%;background:#2e7d32;border:1px solid #6a9a6c;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:18px}
 :root[data-theme=dark] #grass{filter:brightness(.5)}
+.nm{border:0;background:none;padding:0;text-align:left}.nm:hover,.nm:focus-visible{color:var(--g);text-decoration:underline}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid #4caf3f;padding:0;width:min(460px,92vw);max-height:85vh}
+dialog>div{padding:18px}dialog::backdrop{background:#0009}dialog h3{margin:0;font-family:'Source Serif 4',serif}dialog input{width:100%;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -56,7 +59,7 @@ footer b{font-size:1.2rem}
 <img class="logo" src="logo-truong.png" alt="" onerror="this.remove()"><img class="logo" src="logo-lop.png" alt="" onerror="this.remove()">
 <div><small style="color:#bfe3b4" data-i="school"></small><h1 data-i="cls"></h1></div>
 <div class="side"><span class="slogan">From no one to No. 1</span>
-<button id="theme" aria-label="Sáng/tối">◐</button> <button data-l="0">VI</button><button data-l="1">EN</button></div>
+<button id="theme" aria-label="Sáng/tối">◐</button> <button data-l="0">VI</button><button data-l="1">EN</button> <button id="adm"></button></div>
 </div></header>
 <nav><div class="wrap">
 <button data-t="p1" class="on" data-i="rank"></button><button data-t="p2" data-i="act"></button><button data-t="p3" data-i="err"></button><button data-t="p4" data-i="wheel"></button><button id="lam" data-i="refresh"></button>
@@ -71,7 +74,7 @@ footer b{font-size:1.2rem}
 <select id="loai"><option value="bb" data-i="bb"></option><option value="tt" data-i="tt"></option><option value="cn" data-i="cn"></option></select>
 <input id="P" type="number" min="0" step="0.5" data-p="P" style="width:110px"><input id="N" type="number" min="1" value="2" style="width:80px"><button id="boc" class="pri" data-i="pick"></button></div>
 <p id="kq"></p><div id="ds"></div><div class="bar"><button id="luu" class="pri" data-i="save"></button></div></div>
-<div class="card"><h2 data-i="hist"></h2><small data-i="local"></small><div id="ls"></div></div></section>
+<div class="card"><h2 data-i="hist"></h2><small data-i="local"></small><p id="apimsg" class="am"></p><div id="ls"></div></div></section>
 <section id="p3"><div class="card"><h2 data-i="types"></h2><div class="bar"><input id="q3" data-p="search"><select id="tuan"></select></div><div id="loi"></div></div>
 <div class="card"><h2 data-i="detail"></h2><div id="ct"></div></div>
 <div class="card"><h2 data-i="crank"></h2><div class="bar"><select id="khoi"><option value="" data-i="all"></option><option>12</option><option>11</option><option>10</option></select></div><div id="lop"></div></div></section>
@@ -88,6 +91,8 @@ footer b{font-size:1.2rem}
 <li><a class="f-btn" href="mailto:haidm.me@gmail.com" title="Email: haidm.me@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
 <li><a class="f-btn" href="tel:0394744988" title="0394 744 988" aria-label="0394 744 988"><i class="fa-solid fa-phone"></i></a></li>
 </ul></div></div></footer>
+<dialog id="sv"><div><div id="svb"></div><p><button class="dong" data-i="close"></button></p></div></dialog>
+<dialog id="dlg"><div><p><b data-i="login"></b></p><input id="pw" type="password" data-p="pass" autocomplete="current-password"><p id="loginmsg" class="am"></p><button id="vao" class="pri" data-i="login"></button> <button class="dong" data-i="close"></button></div></dialog>
 <script>
 const LOP='12 Anh 1';
 // Danh sách lớp theo đúng thứ tự STT, mỗi dòng một bạn
@@ -134,11 +139,12 @@ const DS=DS_LOP.split('\n').map(chuan).filter(Boolean);
 const stt=t=>DS.indexOf(t)+1||'?';
 // Gộp các cách viết khác nhau (Hòa/Hoà, thiếu họ đệm...) về đúng tên trong danh sách
 const khoa=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z]+/g,' ').trim();
-const duoi=s=>khoa(s).split(' ').slice(-2).join(' ');
 function khopTen(ten){
   const k=khoa(ten).replace(/ /g,''), a=DS.find(x=>khoa(x).replace(/ /g,'')===k);
   if(a) return a;
-  const b=DS.filter(x=>duoi(x)===duoi(ten));
+  // khớp cả tên viết tắt: "Hoà", "S. Thư"
+  const r=khoa(ten).split(' ').slice(-2);
+  const b=DS.filter(x=>{const n=khoa(x).split(' ').slice(-r.length);return r.every((w,i)=>w.length===1?n[i][0]===w:n[i]===w)});
   return b.length===1?b[0]:ten;
 }
 // Tên bỏ khỏi web (nghi bị trùng). Muốn hiện lại thì xoá tên đó khỏi dòng này.
@@ -219,9 +225,18 @@ people|Người đi|Students
 each|Điểm/bạn|Points each
 went|đã đi|attended
 tap|(Tập thể lớp)|(Whole class)
+admin|Admin|Admin
+logout|Đăng xuất|Log out
+login|Đăng nhập admin|Admin login
+pass|Mật khẩu|Password
+close|Đóng|Close
+bad|Sai mật khẩu.|Wrong password.
+locked|Sai quá nhiều lần, thử lại sau 10 phút.|Too many attempts, try again in 10 minutes.
+apierr|Chưa kết nối được kho dữ liệu hoạt động.|Activity storage is not connected.
+vio|Lỗi và điểm cộng|Violations and bonuses
+acts|Hoạt động đã đi|Activities attended
 none|Chưa có dữ liệu phù hợp.|No matching data.
-local|Lịch sử đi hoạt động chỉ lưu trên máy này.|Activity history is saved on this device only.
-lech|Tên chưa khớp danh sách|Names not in the class list
+local|Lịch sử lưu chung cho cả lớp. Chỉ admin được thêm hoặc xoá.|History is shared with the class. Only the admin can add or delete.
 need|Cần tên hoạt động, người đi và điểm P.|Enter a name, students and points P.
 hint|Nhập số bạn đi rồi bấm Bốc người đi. Có thể tích hoặc bỏ tích để đổi người.|Set the number, then pick. Tick or untick to change.
 picked|Số bạn đã chọn|Students selected
@@ -234,11 +249,57 @@ loading|Đang tải dữ liệu từ web trường…|Loading school data…
 updated|Dữ liệu web trường, lấy lúc|School data as of
 fail|Không tải được dữ liệu|Could not load data`.split('\n').map(l=>{const [k,...v]=l.split('|');return[k,v]}));
 
-let lang=doc('lang',0), D={logs:[],lops:[],tongHop:{}}, HD=doc('hd',[]), chon=new Set(), ngauNhien=new Set(), lech=[], st={k:'loading'}, rot=0, dangQuay=false;
-HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))].filter(x=>!BO.includes(x)));
+let lang=doc('lang',0), D={logs:[],lops:[],tongHop:{}}, HD=[], chon=new Set(), ngauNhien=new Set(), st={k:'loading'}, rot=0, dangQuay=false;
 const t=k=>L[k]?.[lang]??k;
 const hien=s=>s===TT?t('tap'):lang?bodau(s):s;
-let thang=[];
+let thang=[], pw='', loiKho=false;
+try{pw=sessionStorage.getItem('pw')||''}catch{}
+// Tên lỗi theo danh mục của web trường: tiếng Việt|tiếng Anh. Lỗi mới thì thêm một dòng.
+const TD=Object.fromEntries(`Đi học trễ|Late to school
+Sai đồng phục / dép lê / guốc / crocs|Wrong uniform / slippers / clogs / Crocs
+Không có phù hiệu / mang phù hiệu người khác|No name badge / wearing another's badge
+Vắng không phép|Unexcused absence
+Xuống chào cờ trễ|Late to flag ceremony
+Bỏ chào cờ / sinh hoạt tập thể|Skipped flag ceremony / group activity
+Không có huy hiệu Đoàn|No Youth Union pin
+Nhuộm tóc / xăm hình / đeo khuyên tai|Dyed hair / tattoo / earrings
+Sử dụng điện thoại trong giờ (tịch thu ĐT/tai nghe)|Using phone in class (phone/earphones confiscated)
+Tóc dài / sơn móng tay (nam để tóc dài)|Long hair / nail polish
+Mất trật tự / nói chuyện riêng|Disruption / talking in class
+Ăn trong lớp|Eating in class
+Ngủ trong giờ|Sleeping in class
+Gian dối|Dishonesty
+Vào tiết trễ|Late to a lesson
+(Lớp) Xuống chào cờ trễ|(Class) Late to flag ceremony
+(Lớp) Sinh hoạt tập thể thiếu nghiêm túc|(Class) Not serious at group activity
+(Lớp) Trực nhật chưa hoàn thành vệ sinh|(Class) Cleaning duty not completed
+(Lớp) Chưa tắt quạt / máy lạnh khi ra khỏi lớp|(Class) Fans / air conditioner left on
+(Lớp) Mất trật tự|(Class) Disruption
+(Lớp) Chưa hoàn thành nhập dữ liệu đoàn viên|(Class) Youth Union member data not completed
+(Lớp) Chưa điền thông tin Đoàn viên sinh hoạt hè|(Class) Summer activity info not filled in
+Sổ đầu bài|Class logbook
+Thiếu tên bài / nội dung công việc|Missing lesson title / work content
+Thiếu nội dung tiết học|Missing lesson content
+Thiếu xếp loại tiết học|Missing lesson rating
+Không nộp sổ đầu bài|Class logbook not submitted
+Chưa làm bài tập về nhà|Homework not done
+Thiếu bài soạn|Lesson not prepared
+Không mang vở / tài liệu, không chép bài|No notebook or materials, no notes taken
+Làm bài môn khác trong giờ|Doing other subjects' work in class
+Thiếu chữ ký|Missing signature
+Giải HSG Quốc gia|National gifted students' prize
+Giải HSG Tỉnh / Thành phố|Provincial / city gifted students' prize
+Huy chương 30/4|April 30 Olympiad medal
+Giải thể thao|Sports prize
+Giải văn nghệ / Flashmob|Performance / flashmob prize
+Tham gia hoạt động phong trào (HĐPT)|Joined a school movement activity
+Tham gia Xuân chiến sĩ|Joined the Soldiers' Spring program
+Nhặt được của rơi|Returned lost property
+Lao động công ích|Community service work
+Khác (ghi rõ ở ghi chú)|Other`.split('\n').map(l=>{const [v,e]=l.split('|');return[khoa(v),e]}));
+const dich=s=>lang?TD[khoa(s)]||s:s;
+const MON={Anh:'English','Toán':'Math','Lý':'Physics','Hóa':'Chemistry','Hoá':'Chemistry',Sinh:'Biology',Tin:'Informatics','Văn':'Literature'};
+const lopEN=s=>lang?s.replace(/Anh|Toán|Lý|Hóa|Hoá|Sinh|Tin|Văn/,m=>MON[m]):s;
 const veThang=()=>{$('win').innerHTML=thang.map(w=>`<li>${stt(w)}. ${esc(hien(w))}</li>`).join('')};
 const bang=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x?t(x):''}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">${t('none')}</td></tr>`}</table>`;
 // Ngẫu nhiên thật: crypto + loại bỏ phần dư để không thiên lệch
@@ -257,26 +318,26 @@ const loc=(f,x)=>!f||(f==='neg'?x<0:f==='pos'?x>0:x===0);
 
 function trang1(){
   const rows=thongKe().sort((a,b)=>a.tong-b.tong||a.stt-b.stt).map((s,i)=>({...s,hang:i+1}))
-    .filter(s=>(khop(s.ten,$('q1').value)||s.l.some(x=>khop(x.nd,$('q1').value)))&&loc($('f1').value,s.tong))
-    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(hien(s.ten))}</summary>${s.l.map(x=>`<small>${t('week')} ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
+    .filter(s=>(khop(s.ten,$('q1').value)||s.l.some(x=>khop(x.nd,$('q1').value)||khop(dich(x.nd),$('q1').value)))&&loc($('f1').value,s.tong))
+    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td>${nut(s.ten)}</td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
   $('r1').innerHTML=bang(['pos_','stt','name','minus','plus','total','count'],rows);
 }
 const moiBan=()=>$('loai').value==='bb'?2:$('loai').value==='cn'?so($('P').value):tron(Math.max(so($('P').value)/(chon.size||1),2));
 function trang2(){
   $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(hien(s.ten))}${ngauNhien.has(s.ten)?' <small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>${t('went')} ${s.lan}</small></span></label>`).join('');
   $('kq').textContent=chon.size?`${t('picked')}: ${chon.size}. ${t('each')}: +${moiBan()}`:t('hint');
-  $('ls').innerHTML=bang(['date','aname','people','each',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(x=>esc(hien(x))).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">${t('del')}</button></td></tr>`));
+  $('ls').innerHTML=bang(['date','aname','people','each',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(x=>esc(hien(x))).join(', ')}</td><td>${mau(h.diem)}</td><td>${pw?`<button data-xoa="${i}">${t('del')}</button>`:''}</td></tr>`));
 }
 function trang3(){
   const q=$('q3').value, w=$('tuan').value;
-  const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q))), g={};
+  const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q)||khop(dich(x.nd),q))), g={};
   l.forEach(x=>{g[x.nd]??={n:0,d:0};g[x.nd].n++;g[x.nd].d+=x.diem});
-  $('loi').innerHTML=bang(['verr','times','minus'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
-  $('ct').innerHTML=bang(['name','verr','week','pts'],l.map(x=>`<tr><td>${esc(hien(x.ten))}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
+  $('loi').innerHTML=bang(['verr','times','minus'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(dich(k))}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
+  $('ct').innerHTML=bang(['name','verr','week','pts'],l.map(x=>`<tr><td>${x.ten===TT?esc(hien(x.ten)):nut(x.ten)}</td><td>${esc(dich(x.nd))}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
   const c=D.lops.map(o=>{let cong=0,tru=0;
     Object.entries(D.tongHop[o.id]||{}).forEach(([k,v])=>{if(!w||k==='t'+w){cong+=+v.cong||0;tru+=+v.tru||0}});
     return {lop:o.ten,cong,tru,tong:cong+tru}}).sort((a,b)=>b.tong-a.tong);
-  $('lop').innerHTML=bang(['pos_','cl','plus','minus','total'],c.filter(x=>x.lop.startsWith($('khoi').value)).map(x=>`<tr class="${x.lop===LOP?'me':''}"><td>${c.findIndex(y=>y.tong===x.tong)+1}</td><td>${esc(x.lop)}</td><td>${tron(x.cong)}</td><td>${tron(x.tru)}</td><td>${mau(x.tong)}</td></tr>`));
+  $('lop').innerHTML=bang(['pos_','cl','plus','minus','total'],c.filter(x=>x.lop.startsWith($('khoi').value)).map(x=>`<tr class="${x.lop===LOP?'me':''}"><td>${c.findIndex(y=>y.tong===x.tong)+1}</td><td>${esc(lopEN(x.lop))}</td><td>${tron(x.cong)}</td><td>${tron(x.tru)}</td><td>${mau(x.tong)}</td></tr>`));
 }
 const pool=()=>thongKe().filter(s=>loc($('nhom').value,s.du)).sort((a,b)=>a.stt-b.stt).map(s=>s.ten);
 function veVong(p=pool()){
@@ -311,7 +372,7 @@ function ve(){
   $('tuan').innerHTML=`<option value="">${t('year')}</option>`+ws.map(w=>`<option value="${esc(w)}">${t('week')} ${esc(w)}</option>`).join('');
   $('tuan').value=cu;
   $('nguon').textContent=st.k==='ok'?`${t('updated')} ${new Date(st.t).toLocaleString(lang?'en-GB':'vi-VN')}`:st.k==='fail'?`${t('fail')}: ${st.m}`:t('loading');
-  if(lech.length) $('nguon').textContent+=` · ${t('lech')}: ${lech.map(hien).join(', ')}`;
+  $('adm').textContent=t(pw?'logout':'admin');$('luu').hidden=!pw;$('apimsg').textContent=loiKho?t('apierr'):'';
   veThang();trang1();trang2();trang3();if(!dangQuay)veVong();
 }
 function doiNgonNgu(n){
@@ -384,16 +445,57 @@ $('boc').onclick=()=>{
 };
 $('ds').onchange=e=>{e.target.checked?chon.add(e.target.value):chon.delete(e.target.value);trang2()};
 
-$('luu').onclick=()=>{
+// Lịch sử hoạt động lưu ở Upstash qua /api/hoatdong (token không nằm trong web)
+async function goi(body){
+  const r=await fetch('/api/hoatdong',body?{method:'POST',headers:{'Content-Type':'application/json','x-admin':encodeURIComponent(pw)},body:JSON.stringify(body)}:{cache:'no-store'});
+  if(!r.ok) throw new Error(t(r.status===401?'bad':r.status===429?'locked':'apierr'));
+  return r.json();
+}
+async function napHD(){
+  try{
+    HD=(await goi()).list.sort((a,b)=>b.tao-a.tao);
+    HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))].filter(x=>!BO.includes(x)));
+    loiKho=false;
+  }catch{loiKho=true}
+  ve();
+}
+const luuPw=()=>{try{sessionStorage.setItem('pw',pw)}catch{}};
+$('adm').onclick=()=>{
+  if(pw){pw='';luuPw();ve();return}
+  $('loginmsg').textContent='';$('dlg').showModal();
+};
+$('vao').onclick=async()=>{
+  pw=$('pw').value;
+  try{await goi({action:'login'});luuPw();$('pw').value='';$('dlg').close()}
+  catch(e){pw='';$('loginmsg').textContent=e.message}
+  ve();
+};
+$('pw').onkeydown=e=>{if(e.key==='Enter') $('vao').click()};
+$('luu').onclick=async()=>{
   const ten=$('ten').value.trim();
   if(!ten||!chon.size||($('loai').value!=='bb'&&!so($('P').value))){$('kq').textContent=t('need');return}
-  HD.unshift({ten,ngay:$('ngay').value,ds:[...chon],diem:moiBan()});
-  ghi('hd',HD);chon.clear();ngauNhien.clear();$('ten').value='';ve();
+  $('luu').disabled=true;
+  try{
+    await goi({action:'add',h:{ten,ngay:$('ngay').value,ds:[...chon],diem:moiBan()}});
+    chon.clear();ngauNhien.clear();$('ten').value='';await napHD();
+  }catch(e){$('kq').textContent=e.message}
+  $('luu').disabled=false;
 };
-$('ls').onclick=e=>{
+$('ls').onclick=async e=>{
   const i=e.target.dataset.xoa;
-  if(i!==undefined&&confirm(t('delq'))){HD.splice(i,1);ghi('hd',HD);ve()}
+  if(i===undefined||!confirm(t('delq'))) return;
+  try{await goi({action:'del',id:HD[i].id});await napHD()}catch(err){$('kq').textContent=err.message}
 };
+
+// Pop up thông tin từng bạn
+function nut(n){return `<button class="nm" data-n="${esc(n)}">${esc(hien(n))}</button>`}
+function moSV(n){
+  const s=thongKe().find(x=>x.ten===n); if(!s) return;
+  $('svb').innerHTML=`<h3>${s.stt}. ${esc(hien(n))}</h3><p>${t('minus')}: ${mau(s.tru)} · ${t('plus')}: ${mau(s.cong)} · ${t('total')}: ${mau(s.tong)}</p><p><b>${t('vio')}</b></p>${bang(['week','verr','pts'],s.l.map(x=>`<tr><td>${esc(x.tuan)}</td><td>${esc(dich(x.nd))}</td><td>${mau(x.diem)}</td></tr>`))}<p><b>${t('acts')}</b></p>${bang(['date','aname','pts'],HD.filter(h=>h.ds.includes(n)).map(h=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${mau(h.diem)}</td></tr>`))}`;
+  $('sv').showModal();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b) moSV(b.dataset.n)});
+all('dialog').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.classList.contains('dong')) d.close()});
 
 // Lưu tạm 10 phút để không làm tốn hạn mức đọc của web trường
 async function nap(ep){
@@ -409,12 +511,12 @@ async function nap(ep){
   }
   D.logs.forEach(x=>{if(x.ten!==TT) x.ten=khopTen(x.ten)});
   D.logs=D.logs.filter(x=>!BO.includes(x.ten));
-  lech=[...new Set(D.logs.map(x=>x.ten).filter(x=>x!==TT&&!DS.includes(x)))];
   ve();
 }
-$('lam').onclick=()=>nap(true);
+$('lam').onclick=()=>{nap(true);napHD()};
 doiNgonNgu(lang);
 nap();
+napHD();
 </script>
 </body>
 </html>
