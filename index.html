@@ -20,7 +20,7 @@ body{margin:0;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--in
 @media(prefers-reduced-motion:reduce){.tick span{animation:none;padding-left:16px}}
 header{background:var(--head);color:#fff;border-bottom:4px solid #4caf3f}
 header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-block:18px}
-.logo{width:62px;height:62px;border-radius:50%;background:#fff;object-fit:cover}
+.logo{width:72px;height:72px;flex:none;border-radius:50%;background:#fff;padding:4px;object-fit:contain;box-shadow:0 0 0 3px #ffffff40,0 4px 12px #0005}
 h1,h2,footer b{font-family:'Source Serif 4',serif}
 h1{margin:0;font-size:1.9rem;line-height:1.2}
 .side{margin-left:auto;text-align:right}.slogan{font-style:italic;color:#bfe3b4;display:block;margin-bottom:6px}
@@ -50,6 +50,10 @@ footer b{font-size:1.2rem}
 .nm{border:0;background:none;padding:0;text-align:left}.nm:hover,.nm:focus-visible{color:var(--g);text-decoration:underline}
 dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-top:4px solid #4caf3f;padding:0;width:min(460px,92vw);max-height:85vh}
 dialog>div{padding:18px}dialog::backdrop{background:#0009}dialog h3{margin:0;font-family:'Source Serif 4',serif}dialog input{width:100%;margin-bottom:8px}
+.f-btn:hover,.f-btn:focus-visible{background:#4caf3f;animation:nhay .7s ease infinite}
+@keyframes nhay{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-9px) scale(1.08)}78%{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.f-btn:hover,.f-btn:focus-visible{animation:none;transform:translateY(-3px)}}
+@media(max-width:520px){.logo{width:56px;height:56px}h1{font-size:1.5rem}.side{margin-left:0;text-align:left}}
 </style>
 </head>
 <body>
@@ -147,9 +151,6 @@ function khopTen(ten){
   const b=DS.filter(x=>{const n=khoa(x).split(' ').slice(-r.length);return r.every((w,i)=>w.length===1?n[i][0]===w:n[i]===w)});
   return b.length===1?b[0]:ten;
 }
-// Tên bỏ khỏi web (nghi bị trùng). Muốn hiện lại thì xoá tên đó khỏi dòng này.
-const BO=['Trịnh Song Thư','Trần Phạm Khánh Hòa'].map(chuan);
-const HS=DS.filter(x=>!BO.includes(x));
 
 async function taiDuLieuTruong(){
   const v='https://www.gstatic.com/firebasejs/10.12.0/';
@@ -307,7 +308,7 @@ const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.get
 const bocThat=(arr,k)=>{const x=[...arr],n=Math.max(0,Math.min(k,x.length));for(let i=0;i<n;i++){const j=i+rnd(x.length-i);[x[i],x[j]]=[x[j],x[i]]}return x.slice(0,n)};
 
 function thongKe(){
-  return HS.map(ten=>{
+  return DS.map(ten=>{
     const l=D.logs.filter(x=>x.ten===ten), hd=HD.filter(h=>h.ds.includes(ten));
     const tru=l.reduce((a,x)=>a+Math.min(x.diem,0),0), cong=l.reduce((a,x)=>a+Math.max(x.diem,0),0);
     return {ten,stt:stt(ten),l,tru,cong,tong:cong+tru,du:tron(cong+tru+hd.reduce((a,h)=>a+h.diem,0)),lan:hd.length};
@@ -454,7 +455,7 @@ async function goi(body){
 async function napHD(){
   try{
     HD=(await goi()).list.sort((a,b)=>b.tao-a.tao);
-    HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))].filter(x=>!BO.includes(x)));
+    HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))]);
     loiKho=false;
   }catch{loiKho=true}
   ve();
@@ -510,7 +511,6 @@ async function nap(ep){
     st={k:'fail',m:e.message};
   }
   D.logs.forEach(x=>{if(x.ten!==TT) x.ten=khopTen(x.ten)});
-  D.logs=D.logs.filter(x=>!BO.includes(x.ten));
   ve();
 }
 $('lam').onclick=()=>{nap(true);napHD()};
