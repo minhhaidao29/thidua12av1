@@ -6,12 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Class 12 English 1</title>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
 <style>
 :root{color-scheme:light;--card:#fbfef9;--tint:#eef6ea;--ink:#1b2b1d;--mute:#56685a;--line:#cfe0c8;--g:#1b5e20;--head:#164a1c;--dark:#0f3314;--red:#b8202f;--grass:#3c7a26}
 :root[data-theme=dark]{color-scheme:dark;--card:#132217;--tint:#1b3021;--ink:#e6f2e4;--mute:#9db59f;--line:#2e4a33;--g:#86d676;--head:#0c2911;--dark:#06150a;--red:#ff808c;--grass:#10270f}
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--grass)}
-#co{position:fixed;top:0;left:0;width:100vw;height:100lvh;margin:0;max-width:none;z-index:-1}
+#grass{position:fixed;top:0;left:0;width:100vw;height:100lvh;margin:0;max-width:none;z-index:-1}
 .wrap{max-width:1000px;margin:auto;padding:0 16px}
 .tick{background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px}
 .tick span{display:inline-block;padding:5px 0 5px 100%;animation:run 22s linear infinite}
@@ -43,11 +44,13 @@ canvas{display:block;margin:auto;max-width:100%}.ptr{text-align:center;color:var
 footer{background:var(--dark);color:#fff;border-top:4px solid #4caf3f;margin-top:24px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:24px}
 footer b{font-size:1.2rem}
-.fab{width:44px;height:44px;border-radius:50%;background:#2e7d32;border:1px solid #6a9a6c;display:inline-grid;place-items:center;color:#fff;text-decoration:none;font-size:19px;margin-left:8px;vertical-align:middle}
+.f-ct{display:flex;align-items:center;gap:12px}.f-ct ul{display:flex;gap:10px;list-style:none;margin:0;padding:0}
+.f-btn{width:44px;height:44px;border-radius:50%;background:#2e7d32;border:1px solid #6a9a6c;display:grid;place-items:center;color:#fff;text-decoration:none;font-size:18px}
+:root[data-theme=dark] #grass{filter:brightness(.5)}
 </style>
 </head>
 <body>
-<canvas id="co" aria-hidden="true"></canvas>
+<canvas id="grass" aria-hidden="true"></canvas>
 <div class="tick"><span data-i="welcome"></span></div>
 <header><div class="wrap">
 <img class="logo" src="logo-truong.png" alt="" onerror="this.remove()"><img class="logo" src="logo-lop.png" alt="" onerror="this.remove()">
@@ -77,9 +80,14 @@ footer b{font-size:1.2rem}
 <label><span data-i="num"></span> <input id="K" type="number" min="1" value="1" style="width:80px"></label><button id="quay" class="pri" data-i="spin"></button></div>
 <small id="so"></small><div class="ptr">▼</div><canvas id="cv" width="360" height="360"></canvas><ol id="win"></ol><small data-i="fair"></small></div></section>
 </main>
-<footer><div class="wrap"><div><b>© 2026 Dao Minh Hai</b><br><span data-i="school"></span>, <span data-i="city"></span></div>
-<div><span data-i="contact"></span>
-<a class="fab" href="https://www.facebook.com/minhhaidao29" target="_blank" rel="noopener" aria-label="Facebook">f</a><a class="fab" href="mailto:haidm.me@gmail.com" aria-label="Email">✉</a><a class="fab" href="tel:+84394744988" aria-label="Phone">✆</a></div></div></footer>
+<footer><div class="wrap">
+<div><b>© 2026 Dao Minh Hai</b><br><span data-i="school"></span>, <span data-i="city"></span></div>
+<div class="f-ct"><span data-i="contact"></span>
+<ul>
+<li><a class="f-btn" href="https://www.facebook.com/minhhaidao29" target="_blank" rel="noopener" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+<li><a class="f-btn" href="mailto:haidm.me@gmail.com" title="Email: haidm.me@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a></li>
+<li><a class="f-btn" href="tel:0394744988" title="0394 744 988" aria-label="0394 744 988"><i class="fa-solid fa-phone"></i></a></li>
+</ul></div></div></footer>
 <script>
 const LOP='12 Anh 1';
 // Danh sách lớp theo đúng thứ tự STT, mỗi dòng một bạn
@@ -133,6 +141,9 @@ function khopTen(ten){
   const b=DS.filter(x=>duoi(x)===duoi(ten));
   return b.length===1?b[0]:ten;
 }
+// Tên bỏ khỏi web (nghi bị trùng). Muốn hiện lại thì xoá tên đó khỏi dòng này.
+const BO=['Trịnh Song Thư','Trần Phạm Khánh Hòa'].map(chuan);
+const HS=DS.filter(x=>!BO.includes(x));
 
 async function taiDuLieuTruong(){
   const v='https://www.gstatic.com/firebasejs/10.12.0/';
@@ -159,7 +170,8 @@ const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return
 const ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const so=s=>Number(String(s).replace(',','.'))||0, tron=x=>Math.round(x*100)/100;
 const mau=x=>`<span class="${x<0?'am':x>0?'duong':''}">${x>0?'+':''}${tron(x)}</span>`;
-const khop=(s,q)=>s.toLowerCase().includes(q.trim().toLowerCase());
+const bodau=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D');
+const khop=(s,q)=>bodau(s).toLowerCase().includes(bodau(q.trim()).toLowerCase());
 
 const L=Object.fromEntries(`welcome|Chào mừng đến trang thi đua lớp 12 Anh 1. Chúc cả lớp một năm cuối cấp thành công!|Welcome to the 12 English 1 scoreboard. Wishing everyone a successful final year!
 school|Trường THPT Chuyên Lê Quý Đôn|Le Quy Don High School for the Gifted
@@ -206,6 +218,7 @@ date|Ngày|Date
 people|Người đi|Students
 each|Điểm/bạn|Points each
 went|đã đi|attended
+tap|(Tập thể lớp)|(Whole class)
 none|Chưa có dữ liệu phù hợp.|No matching data.
 local|Lịch sử đi hoạt động chỉ lưu trên máy này.|Activity history is saved on this device only.
 lech|Tên chưa khớp danh sách|Names not in the class list
@@ -222,15 +235,18 @@ updated|Dữ liệu web trường, lấy lúc|School data as of
 fail|Không tải được dữ liệu|Could not load data`.split('\n').map(l=>{const [k,...v]=l.split('|');return[k,v]}));
 
 let lang=doc('lang',0), D={logs:[],lops:[],tongHop:{}}, HD=doc('hd',[]), chon=new Set(), ngauNhien=new Set(), lech=[], st={k:'loading'}, rot=0, dangQuay=false;
-HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))]);
+HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))].filter(x=>!BO.includes(x)));
 const t=k=>L[k]?.[lang]??k;
+const hien=s=>s===TT?t('tap'):lang?bodau(s):s;
+let thang=[];
+const veThang=()=>{$('win').innerHTML=thang.map(w=>`<li>${stt(w)}. ${esc(hien(w))}</li>`).join('')};
 const bang=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x?t(x):''}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">${t('none')}</td></tr>`}</table>`;
 // Ngẫu nhiên thật: crypto + loại bỏ phần dư để không thiên lệch
 const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
 const bocThat=(arr,k)=>{const x=[...arr],n=Math.max(0,Math.min(k,x.length));for(let i=0;i<n;i++){const j=i+rnd(x.length-i);[x[i],x[j]]=[x[j],x[i]]}return x.slice(0,n)};
 
 function thongKe(){
-  return DS.map(ten=>{
+  return HS.map(ten=>{
     const l=D.logs.filter(x=>x.ten===ten), hd=HD.filter(h=>h.ds.includes(ten));
     const tru=l.reduce((a,x)=>a+Math.min(x.diem,0),0), cong=l.reduce((a,x)=>a+Math.max(x.diem,0),0);
     return {ten,stt:stt(ten),l,tru,cong,tong:cong+tru,du:tron(cong+tru+hd.reduce((a,h)=>a+h.diem,0)),lan:hd.length};
@@ -242,21 +258,21 @@ const loc=(f,x)=>!f||(f==='neg'?x<0:f==='pos'?x>0:x===0);
 function trang1(){
   const rows=thongKe().sort((a,b)=>a.tong-b.tong||a.stt-b.stt).map((s,i)=>({...s,hang:i+1}))
     .filter(s=>(khop(s.ten,$('q1').value)||s.l.some(x=>khop(x.nd,$('q1').value)))&&loc($('f1').value,s.tong))
-    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(s.ten)}</summary>${s.l.map(x=>`<small>${t('week')} ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
+    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(hien(s.ten))}</summary>${s.l.map(x=>`<small>${t('week')} ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
   $('r1').innerHTML=bang(['pos_','stt','name','minus','plus','total','count'],rows);
 }
 const moiBan=()=>$('loai').value==='bb'?2:$('loai').value==='cn'?so($('P').value):tron(Math.max(so($('P').value)/(chon.size||1),2));
 function trang2(){
-  $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(s.ten)}${ngauNhien.has(s.ten)?' <small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>${t('went')} ${s.lan}</small></span></label>`).join('');
+  $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(hien(s.ten))}${ngauNhien.has(s.ten)?' <small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>${t('went')} ${s.lan}</small></span></label>`).join('');
   $('kq').textContent=chon.size?`${t('picked')}: ${chon.size}. ${t('each')}: +${moiBan()}`:t('hint');
-  $('ls').innerHTML=bang(['date','aname','people','each',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(esc).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">${t('del')}</button></td></tr>`));
+  $('ls').innerHTML=bang(['date','aname','people','each',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(x=>esc(hien(x))).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">${t('del')}</button></td></tr>`));
 }
 function trang3(){
   const q=$('q3').value, w=$('tuan').value;
   const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q))), g={};
   l.forEach(x=>{g[x.nd]??={n:0,d:0};g[x.nd].n++;g[x.nd].d+=x.diem});
   $('loi').innerHTML=bang(['verr','times','minus'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
-  $('ct').innerHTML=bang(['name','verr','week','pts'],l.map(x=>`<tr><td>${esc(x.ten)}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
+  $('ct').innerHTML=bang(['name','verr','week','pts'],l.map(x=>`<tr><td>${esc(hien(x.ten))}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
   const c=D.lops.map(o=>{let cong=0,tru=0;
     Object.entries(D.tongHop[o.id]||{}).forEach(([k,v])=>{if(!w||k==='t'+w){cong+=+v.cong||0;tru+=+v.tru||0}});
     return {lop:o.ten,cong,tru,tong:cong+tru}}).sort((a,b)=>b.tong-a.tong);
@@ -271,7 +287,7 @@ function veVong(p=pool()){
     c.beginPath();c.moveTo(R,R);c.arc(R,R,R-2,a,a+g);
     c.fillStyle=['#1b5e20','#388e3c','#5d9b35'][i===n-1&&i%3===0?1:i%3];c.fill();
     c.save();c.translate(R,R);c.rotate(a+g/2);c.fillStyle='#fff';c.font="11px 'Be Vietnam Pro',sans-serif";c.textAlign='right';
-    c.fillText(ten.split(' ').slice(-2).join(' '),R-10,4);c.restore();
+    c.fillText(hien(ten).split(' ').slice(-2).join(' '),R-10,4);c.restore();
   });
 }
 function quay(){
@@ -279,13 +295,13 @@ function quay(){
   const win=bocThat(p,Math.max(1,so($('K').value))), g=2*Math.PI/p.length;
   const tu=rot%(2*Math.PI), den=-Math.PI/2-(p.indexOf(win[0])+.5)*g+14*Math.PI;
   const lau=matchMedia('(prefers-reduced-motion:reduce)').matches?0:4500, bd=performance.now();
-  dangQuay=true; $('quay').disabled=true; $('win').innerHTML='';
+  dangQuay=true; $('quay').disabled=true; thang=[];veThang();
   const buoc=now=>{
     const x=lau?Math.min(1,Math.max(0,now-bd)/lau):1;
     rot=tu+(den-tu)*(1-(1-x)**4); veVong(p);
     if(x<1) return requestAnimationFrame(buoc);
     dangQuay=false; $('quay').disabled=false;
-    $('win').innerHTML=win.map(w=>`<li>${stt(w)}. ${esc(w)}</li>`).join('');
+    thang=win;veThang();
   };
   requestAnimationFrame(buoc);
 }
@@ -295,8 +311,8 @@ function ve(){
   $('tuan').innerHTML=`<option value="">${t('year')}</option>`+ws.map(w=>`<option value="${esc(w)}">${t('week')} ${esc(w)}</option>`).join('');
   $('tuan').value=cu;
   $('nguon').textContent=st.k==='ok'?`${t('updated')} ${new Date(st.t).toLocaleString(lang?'en-GB':'vi-VN')}`:st.k==='fail'?`${t('fail')}: ${st.m}`:t('loading');
-  if(lech.length) $('nguon').textContent+=` · ${t('lech')}: ${lech.join(', ')}`;
-  trang1();trang2();trang3();if(!dangQuay)veVong();
+  if(lech.length) $('nguon').textContent+=` · ${t('lech')}: ${lech.map(hien).join(', ')}`;
+  veThang();trang1();trang2();trang3();if(!dangQuay)veVong();
 }
 function doiNgonNgu(n){
   lang=n;ghi('lang',n);document.documentElement.lang=n?'en':'vi';
@@ -307,24 +323,48 @@ function doiNgonNgu(n){
 }
 let theme=doc('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 document.documentElement.dataset.theme=theme;
-$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;ghi('theme',theme);veCo()};
+$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;ghi('theme',theme)};
 
-function veCo(){
-  const cv=$('co'), w=innerWidth, h=Math.max(innerHeight,screen.height), toi=theme==='dark', nen=toi?9:23, r=Math.random;
-  cv.width=w; cv.height=h;
-  const c=cv.getContext('2d'), g=c.createLinearGradient(0,0,w,h);
-  g.addColorStop(0,`hsl(105,55%,${nen-4}%)`);g.addColorStop(.5,`hsl(98,55%,${nen+8}%)`);g.addColorStop(1,`hsl(110,60%,${nen-2}%)`);
-  c.fillStyle=g;c.fillRect(0,0,w,h);
-  for(let i=0,sl=w*h/80;i<sl;i++){
-    const x=r()*w, y=r()*(h+40), d=12+r()*30, n=(r()-.45)*18;
-    c.strokeStyle=`hsl(${86+r()*34},${45+r()*30}%,${nen-7+r()*30}%)`;c.lineWidth=.6+r()*1.5;
-    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+n*.2,y-d*.65,x+n,y-d);c.stroke();
+/* ===== Nền cỏ (vẽ bằng canvas, không cần tải ảnh) ===== */
+function drawGrass(){
+  const c=$('grass'),W=Math.min(innerWidth,1600),H=Math.min(innerHeight,1000);
+  c.width=W;c.height=H;const g=c.getContext('2d');
+  let s=11;const R=()=>(s=s*16807%2147483647)/2147483647;
+  const base=g.createLinearGradient(0,0,W,H);
+  base.addColorStop(0,'#1c5519');base.addColorStop(.5,'#2e7a21');base.addColorStop(1,'#1a4f17');
+  g.fillStyle=base;g.fillRect(0,0,W,H);
+  // ngọn cỏ: gom theo màu để vẽ nhanh
+  const pal=['#12400e','#1d5c16','#2b7a1f','#3c9427','#55ae33','#7ac947','#a2dc66'];
+  const per=Math.round(W*H/16/pal.length);
+  g.lineCap='round';
+  pal.forEach((col,k)=>{
+    g.beginPath();g.strokeStyle=col;g.globalAlpha=.7;g.lineWidth=1+k*.12;
+    for(let i=0;i<per;i++){
+      const x=R()*W,y=R()*H,a=-Math.PI/2+(R()-.5)*1.7,l=6+R()*17;
+      g.moveTo(x,y);g.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);
+    }
+    g.stroke();
+  });
+  g.globalAlpha=1;
+  // vùng nắng và vùng bóng
+  [['rgba(160,215,80,.34)',4],['rgba(0,28,0,.38)',3]].forEach(([col,n])=>{
+    for(let i=0;i<n;i++){
+      const x=R()*W,y=R()*H,r=(.22+R()*.3)*Math.max(W,H),p=g.createRadialGradient(x,y,0,x,y,r);
+      p.addColorStop(0,col);p.addColorStop(1,col.replace(/[\d.]+\)$/,'0)'));
+      g.fillStyle=p;g.fillRect(0,0,W,H);
+    }
+  });
+  // hoa cỏ ba lá nhỏ màu trắng
+  for(let i=0,n=W*H/8000;i<n;i++){
+    const x=R()*W,y=R()*H,r=1+R()*1.8;
+    g.fillStyle='rgba(255,255,255,'+(.55+R()*.4)+')';
+    g.beginPath();g.arc(x,y,r,0,7);g.moveTo(x+r*2.4,y+r*.5);g.arc(x+r*1.6,y+r*.5,r*.8,0,7);g.fill();
   }
-  c.fillStyle=toi?'#bcdcc0':'#f4fff2';
-  for(let i=0;i<w*h/20000;i++){const x=r()*w,y=r()*h;c.beginPath();c.arc(x,y,1.8,0,7);c.arc(x+4,y+1,1.5,0,7);c.fill()}
 }
-addEventListener('resize',()=>{if($('co').width!==innerWidth) veCo()});
-veCo();
+let gw=0;
+function grassInit(){gw=innerWidth;drawGrass()}
+addEventListener('resize',()=>{clearTimeout(grassInit.h);grassInit.h=setTimeout(()=>{if(Math.abs(innerWidth-gw)>40)grassInit()},300)});
+grassInit();
 all('[data-l]').forEach(b=>b.onclick=()=>doiNgonNgu(+b.dataset.l));
 
 document.querySelector('nav').onclick=e=>{
@@ -335,7 +375,7 @@ document.querySelector('nav').onclick=e=>{
 $('q1').oninput=$('f1').onchange=trang1;
 $('q3').oninput=$('tuan').onchange=$('khoi').onchange=trang3;
 $('loai').onchange=$('P').oninput=trang2;
-$('nhom').onchange=()=>{if(!dangQuay){$('win').innerHTML='';veVong()}};
+$('nhom').onchange=()=>{if(!dangQuay){thang=[];veThang();veVong()}};
 $('quay').onclick=quay;
 $('boc').onclick=()=>{
   const n=Math.max(1,so($('N').value)), ds=uuTien(), vp=ds.filter(s=>s.du<0).slice(0,n);
@@ -368,6 +408,7 @@ async function nap(ep){
     st={k:'fail',m:e.message};
   }
   D.logs.forEach(x=>{if(x.ten!==TT) x.ten=khopTen(x.ten)});
+  D.logs=D.logs.filter(x=>!BO.includes(x.ten));
   lech=[...new Set(D.logs.map(x=>x.ten).filter(x=>x!==TT&&!DS.includes(x)))];
   ve();
 }
