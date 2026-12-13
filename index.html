@@ -4,73 +4,82 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Thi đua lớp 12 Anh 1</title>
-<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<title>Class 12 English 1</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Source+Serif+4:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#f3f6fb;--card:#fff;--ink:#17233f;--mute:#5d6a86;--line:#cdd7e8;--red:#c8243b;--green:#147a49}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111827;--card:#192236;--ink:#e8edf8;--mute:#9daac6;--line:#303d59;--red:#ff7b8b;--green:#5fd39a}}
+:root{color-scheme:light;--card:#fbfef9;--tint:#eef6ea;--ink:#1b2b1d;--mute:#56685a;--line:#cfe0c8;--g:#1b5e20;--head:#164a1c;--dark:#0f3314;--red:#b8202f;--grass:#3c7a26}
+:root[data-theme=dark]{color-scheme:dark;--card:#132217;--tint:#1b3021;--ink:#e6f2e4;--mute:#9db59f;--line:#2e4a33;--g:#86d676;--head:#0c2911;--dark:#06150a;--red:#ff808c;--grass:#10270f}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif}
-main{max-width:860px;margin:auto;padding:16px}
-h1{font-weight:800;margin:8px 0;border-left:3px solid var(--red);padding-left:12px}
-h2{font-size:1.05rem;margin:24px 0 8px}
-nav,.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-button,input,select,textarea{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:7px 11px}
-button{cursor:pointer;font-weight:600}
-button.on{background:var(--ink);color:var(--bg)}
-.box{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
-table{width:100%;border-collapse:collapse}
-th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-.am{color:var(--red);font-weight:800}.duong{color:var(--green);font-weight:800}
-.me{outline:2px solid var(--red);outline-offset:-2px}
-small{color:var(--mute)}
-label.row{display:flex;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line)}
-textarea{width:100%;height:280px}
-section{display:none}section.on{display:block}
+body{margin:0;font:15px/1.6 'Be Vietnam Pro',system-ui,sans-serif;color:var(--ink);background:var(--grass)}
+#co{position:fixed;top:0;left:0;width:100vw;height:100lvh;margin:0;max-width:none;z-index:-1}
+.wrap{max-width:1000px;margin:auto;padding:0 16px}
+.tick{background:var(--dark);color:#fff;overflow:hidden;white-space:nowrap;font-size:13px}
+.tick span{display:inline-block;padding:5px 0 5px 100%;animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.tick span{animation:none;padding-left:16px}}
+header{background:var(--head);color:#fff;border-bottom:4px solid #4caf3f}
+header .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px;padding-block:18px}
+.logo{width:62px;height:62px;border-radius:50%;background:#fff;object-fit:cover}
+h1,h2,footer b{font-family:'Source Serif 4',serif}
+h1{margin:0;font-size:1.9rem;line-height:1.2}
+.side{margin-left:auto;text-align:right}.slogan{font-style:italic;color:#bfe3b4;display:block;margin-bottom:6px}
+button,input,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:2px;padding:7px 11px}
+button{cursor:pointer;font-weight:600}button:disabled{opacity:.5}
+.pri{background:#1b5e20;color:#fff;border-color:#1b5e20}
+header button{background:none;color:#fff;border-color:#6a9a6c;border-radius:0}header button.on{background:#fff;color:#164a1c}
+nav{background:var(--card);position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;overflow-x:auto}
+nav button{border:0;border-bottom:3px solid #0000;background:none;padding:12px 16px;white-space:nowrap}
+nav button.on{border-bottom-color:#4caf3f;color:var(--g)}
+.card{background:var(--card);border:1px solid var(--line);margin:16px 0;padding:14px;overflow-x:auto}
+h2{margin:-14px -14px 12px;padding:9px 14px;background:var(--tint);border-left:4px solid #4caf3f;color:var(--g);font-size:1.15rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.am{color:var(--red);font-weight:600}.duong{color:var(--g);font-weight:600}.me{background:var(--tint);font-weight:600}
+small{color:var(--mute)}label.row{display:flex;gap:10px;padding:6px;border-bottom:1px solid var(--line)}
+section{display:none;min-height:50vh}section.on{display:block}
+canvas{display:block;margin:auto;max-width:100%}.ptr{text-align:center;color:var(--red);font-size:24px;line-height:1}
+#win{font-size:1.1rem;font-weight:600;columns:220px}#win li{list-style:none}
+footer{background:var(--dark);color:#fff;border-top:4px solid #4caf3f;margin-top:24px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:24px}
+footer b{font-size:1.2rem}
+.fab{width:44px;height:44px;border-radius:50%;background:#2e7d32;border:1px solid #6a9a6c;display:inline-grid;place-items:center;color:#fff;text-decoration:none;font-size:19px;margin-left:8px;vertical-align:middle}
 </style>
 </head>
 <body>
-<main>
-<h1>Thi đua lớp 12 Anh 1</h1>
-<small id="nguon"></small>
-<nav>
-<button data-t="p1" class="on">Xếp hạng</button>
-<button data-t="p2">Đi hoạt động</button>
-<button data-t="p3">Lỗi và hạng lớp</button>
-<button id="lam">Làm mới</button>
-</nav>
-
-<section id="p1" class="on">
-<div class="bar"><input id="q1" placeholder="Lọc theo tên">
-<select id="f1"><option value="">Tất cả</option><option value="am">Đang âm điểm</option><option value="0">0 điểm</option><option value="duong">Điểm dương</option></select></div>
-<div class="box" id="r1"></div>
-</section>
-
-<section id="p2">
-<div class="bar">
-<input id="ten" placeholder="Tên hoạt động"><input id="ngay" type="date">
-<select id="loai"><option value="bb">Bắt buộc (+2)</option><option value="tt">Cộng về lớp (P/N)</option><option value="cn">Cộng cá nhân (+P/bạn)</option></select>
-<input id="P" type="number" min="0" step="0.5" placeholder="Điểm P" style="width:110px">
-<input id="N" type="number" min="1" value="2" title="Số bạn đi" style="width:80px">
-<button id="boc">Bốc người đi</button>
-</div>
-<p id="kq"></p>
-<div class="box" id="ds"></div>
-<div class="bar"><button id="luu">Lưu hoạt động</button></div>
-<h2>Lịch sử hoạt động</h2>
-<div class="box" id="ls"></div>
-</section>
-
-<section id="p3">
-<div class="bar"><input id="q3" placeholder="Lọc tên hoặc loại lỗi"><select id="tuan"></select></div>
-<h2>Tổng hợp theo loại lỗi</h2><div class="box" id="loi"></div>
-<h2>Chi tiết</h2><div class="box" id="ct"></div>
-<h2>Hạng lớp toàn trường</h2>
-<div class="bar"><select id="khoi"><option value="">Tất cả khối</option><option>12</option><option>11</option><option>10</option></select></div>
-<div class="box" id="lop"></div>
-</section>
-
+<canvas id="co" aria-hidden="true"></canvas>
+<div class="tick"><span data-i="welcome"></span></div>
+<header><div class="wrap">
+<img class="logo" src="logo-truong.png" alt="" onerror="this.remove()"><img class="logo" src="logo-lop.png" alt="" onerror="this.remove()">
+<div><small style="color:#bfe3b4" data-i="school"></small><h1 data-i="cls"></h1></div>
+<div class="side"><span class="slogan">From no one to No. 1</span>
+<button id="theme" aria-label="Sáng/tối">◐</button> <button data-l="0">VI</button><button data-l="1">EN</button></div>
+</div></header>
+<nav><div class="wrap">
+<button data-t="p1" class="on" data-i="rank"></button><button data-t="p2" data-i="act"></button><button data-t="p3" data-i="err"></button><button data-t="p4" data-i="wheel"></button><button id="lam" data-i="refresh"></button>
+</div></nav>
+<main class="wrap">
+<div class="card"><small id="nguon"></small></div>
+<section id="p1" class="on"><div class="card"><h2 data-i="rank"></h2>
+<div class="bar"><input id="q1" data-p="search"><select id="f1"><option value="" data-i="all"></option><option value="neg" data-i="neg"></option><option value="zero" data-i="zero"></option><option value="pos" data-i="pos"></option></select></div>
+<div id="r1"></div></div></section>
+<section id="p2"><div class="card"><h2 data-i="act"></h2>
+<div class="bar"><input id="ten" data-p="aname"><input id="ngay" type="date">
+<select id="loai"><option value="bb" data-i="bb"></option><option value="tt" data-i="tt"></option><option value="cn" data-i="cn"></option></select>
+<input id="P" type="number" min="0" step="0.5" data-p="P" style="width:110px"><input id="N" type="number" min="1" value="2" style="width:80px"><button id="boc" class="pri" data-i="pick"></button></div>
+<p id="kq"></p><div id="ds"></div><div class="bar"><button id="luu" class="pri" data-i="save"></button></div></div>
+<div class="card"><h2 data-i="hist"></h2><small data-i="local"></small><div id="ls"></div></div></section>
+<section id="p3"><div class="card"><h2 data-i="types"></h2><div class="bar"><input id="q3" data-p="search"><select id="tuan"></select></div><div id="loi"></div></div>
+<div class="card"><h2 data-i="detail"></h2><div id="ct"></div></div>
+<div class="card"><h2 data-i="crank"></h2><div class="bar"><select id="khoi"><option value="" data-i="all"></option><option>12</option><option>11</option><option>10</option></select></div><div id="lop"></div></div></section>
+<section id="p4"><div class="card"><h2 data-i="wheel"></h2>
+<div class="bar"><select id="nhom"><option value="" data-i="whole"></option><option value="neg" data-i="neg"></option><option value="zero" data-i="zero"></option><option value="pos" data-i="pos"></option></select>
+<label><span data-i="num"></span> <input id="K" type="number" min="1" value="1" style="width:80px"></label><button id="quay" class="pri" data-i="spin"></button></div>
+<small id="so"></small><div class="ptr">▼</div><canvas id="cv" width="360" height="360"></canvas><ol id="win"></ol><small data-i="fair"></small></div></section>
 </main>
+<footer><div class="wrap"><div><b>© 2026 Dao Minh Hai</b><br><span data-i="school"></span>, <span data-i="city"></span></div>
+<div><span data-i="contact"></span>
+<a class="fab" href="https://www.facebook.com/minhhaidao29" target="_blank" rel="noopener" aria-label="Facebook">f</a><a class="fab" href="mailto:haidm.me@gmail.com" aria-label="Email">✉</a><a class="fab" href="tel:+84394744988" aria-label="Phone">✆</a></div></div></footer>
 <script>
 const LOP='12 Anh 1';
 // Danh sách lớp theo đúng thứ tự STT, mỗi dòng một bạn
@@ -115,6 +124,15 @@ const TT='(Tập thể lớp)';
 const chuan=s=>String(s||'').normalize('NFC').trim().replace(/\s+/g,' ');
 const DS=DS_LOP.split('\n').map(chuan).filter(Boolean);
 const stt=t=>DS.indexOf(t)+1||'?';
+// Gộp các cách viết khác nhau (Hòa/Hoà, thiếu họ đệm...) về đúng tên trong danh sách
+const khoa=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z]+/g,' ').trim();
+const duoi=s=>khoa(s).split(' ').slice(-2).join(' ');
+function khopTen(ten){
+  const k=khoa(ten).replace(/ /g,''), a=DS.find(x=>khoa(x).replace(/ /g,'')===k);
+  if(a) return a;
+  const b=DS.filter(x=>duoi(x)===duoi(ten));
+  return b.length===1?b[0]:ten;
+}
 
 async function taiDuLieuTruong(){
   const v='https://www.gstatic.com/firebasejs/10.12.0/';
@@ -135,116 +153,226 @@ async function taiDuLieuTruong(){
   return {logs,lops,tongHop:th.data()?.data||{}};
 }
 
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id), all=q=>document.querySelectorAll(q);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const doc=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
 const ghi=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const so=s=>Number(String(s).replace(',','.'))||0;
-const tron=x=>Math.round(x*100)/100;
+const so=s=>Number(String(s).replace(',','.'))||0, tron=x=>Math.round(x*100)/100;
 const mau=x=>`<span class="${x<0?'am':x>0?'duong':''}">${x>0?'+':''}${tron(x)}</span>`;
 const khop=(s,q)=>s.toLowerCase().includes(q.trim().toLowerCase());
-const bang=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">Chưa có dữ liệu phù hợp.</td></tr>`}</table>`;
 
-let D={logs:[],lops:[],tongHop:{}}, HD=doc('hd',[]), chon=new Set(), ngauNhien=new Set();
+const L=Object.fromEntries(`welcome|Chào mừng đến trang thi đua lớp 12 Anh 1. Chúc cả lớp một năm cuối cấp thành công!|Welcome to the 12 English 1 scoreboard. Wishing everyone a successful final year!
+school|Trường THPT Chuyên Lê Quý Đôn|Le Quy Don High School for the Gifted
+city|TP. Hồ Chí Minh|Ho Chi Minh City
+cls|Lớp 12 Anh 1|Class 12 English 1
+rank|Xếp hạng|Ranking
+act|Đi hoạt động|Activities
+err|Lỗi và hạng lớp|Violations & class rank
+wheel|Vòng quay|Spin wheel
+refresh|Làm mới|Refresh
+all|Tất cả|All
+whole|Cả lớp|Whole class
+neg|Đang âm điểm|Below zero
+zero|0 điểm|Zero
+pos|Điểm dương|Above zero
+search|Tìm theo tên hoặc lỗi|Search name or violation
+aname|Tên hoạt động|Activity name
+bb|Bắt buộc (+2)|Mandatory (+2)
+tt|Cộng về lớp (P/N)|Class points (P/N)
+cn|Cộng cá nhân (+P/bạn)|Individual (+P each)
+P|Điểm P|Points P
+pick|Bốc người đi|Pick students
+save|Lưu hoạt động|Save activity
+hist|Lịch sử hoạt động|Activity history
+del|Xoá|Delete
+delq|Xoá hoạt động này?|Delete this activity?
+types|Tổng hợp theo loại lỗi|By violation type
+detail|Chi tiết|Details
+crank|Hạng lớp toàn trường|School class ranking
+year|Cả năm|Whole year
+week|Tuần|Week
+pos_|Hạng|Rank
+stt|STT|No.
+name|Họ và tên|Name
+minus|Trừ|Deducted
+plus|Cộng|Added
+total|Tổng|Total
+count|Lượt ghi|Entries
+cl|Lớp|Class
+verr|Lỗi|Violation
+times|Số lần|Times
+pts|Điểm|Points
+date|Ngày|Date
+people|Người đi|Students
+each|Điểm/bạn|Points each
+went|đã đi|attended
+none|Chưa có dữ liệu phù hợp.|No matching data.
+local|Lịch sử đi hoạt động chỉ lưu trên máy này.|Activity history is saved on this device only.
+lech|Tên chưa khớp danh sách|Names not in the class list
+need|Cần tên hoạt động, người đi và điểm P.|Enter a name, students and points P.
+hint|Nhập số bạn đi rồi bấm Bốc người đi. Có thể tích hoặc bỏ tích để đổi người.|Set the number, then pick. Tick or untick to change.
+picked|Số bạn đã chọn|Students selected
+num|Số bạn chọn|How many
+spin|Quay|Spin
+inpool|Số bạn trong vòng quay|Students on the wheel
+fair|Kết quả được bốc bằng bộ sinh số ngẫu nhiên bảo mật của trình duyệt, mỗi bạn có cơ hội bằng nhau. Vòng quay chỉ để hiển thị.|Results use the browser's secure random generator, with equal odds for everyone. The wheel only displays them.
+contact|Liên hệ|Contact
+loading|Đang tải dữ liệu từ web trường…|Loading school data…
+updated|Dữ liệu web trường, lấy lúc|School data as of
+fail|Không tải được dữ liệu|Could not load data`.split('\n').map(l=>{const [k,...v]=l.split('|');return[k,v]}));
+
+let lang=doc('lang',0), D={logs:[],lops:[],tongHop:{}}, HD=doc('hd',[]), chon=new Set(), ngauNhien=new Set(), lech=[], st={k:'loading'}, rot=0, dangQuay=false;
+HD.forEach(h=>h.ds=[...new Set(h.ds.map(khopTen))]);
+const t=k=>L[k]?.[lang]??k;
+const bang=(h,rows)=>`<table><tr>${h.map(x=>`<th>${x?t(x):''}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${h.length}">${t('none')}</td></tr>`}</table>`;
+// Ngẫu nhiên thật: crypto + loại bỏ phần dư để không thiên lệch
+const rnd=n=>{const a=new Uint32Array(1),m=4294967296-4294967296%n;do crypto.getRandomValues(a);while(a[0]>=m);return a[0]%n};
+const bocThat=(arr,k)=>{const x=[...arr],n=Math.max(0,Math.min(k,x.length));for(let i=0;i<n;i++){const j=i+rnd(x.length-i);[x[i],x[j]]=[x[j],x[i]]}return x.slice(0,n)};
 
 function thongKe(){
-  return [...new Set([...DS_LOP.split('\n').map(chuan),...D.logs.map(l=>l.ten)])].filter(t=>t&&t!==TT).map(ten=>{
-    const l=D.logs.filter(x=>x.ten===ten);
+  return DS.map(ten=>{
+    const l=D.logs.filter(x=>x.ten===ten), hd=HD.filter(h=>h.ds.includes(ten));
     const tru=l.reduce((a,x)=>a+Math.min(x.diem,0),0), cong=l.reduce((a,x)=>a+Math.max(x.diem,0),0);
-    const hd=HD.filter(h=>h.ds.includes(ten));
     return {ten,stt:stt(ten),l,tru,cong,tong:cong+tru,du:tron(cong+tru+hd.reduce((a,h)=>a+h.diem,0)),lan:hd.length};
   });
 }
 const uuTien=()=>thongKe().sort((a,b)=>a.du-b.du||a.lan-b.lan||a.stt-b.stt);
+const loc=(f,x)=>!f||(f==='neg'?x<0:f==='pos'?x>0:x===0);
 
 function trang1(){
-  const f=$('f1').value;
-  const rows=thongKe().sort((a,b)=>a.tong-b.tong||a.stt-b.stt)
-    .map((s,i)=>({...s,hang:i+1}))
-    .filter(s=>khop(s.ten,$('q1').value)&&(!f||(f==='am'?s.tong<0:f==='duong'?s.tong>0:s.tong===0)))
-    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(s.ten)}</summary>${s.l.map(x=>`<small>Tuần ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
-  $('r1').innerHTML=bang(['Hạng','STT','Họ và tên','Trừ','Cộng','Tổng','Lượt ghi'],rows);
+  const rows=thongKe().sort((a,b)=>a.tong-b.tong||a.stt-b.stt).map((s,i)=>({...s,hang:i+1}))
+    .filter(s=>(khop(s.ten,$('q1').value)||s.l.some(x=>khop(x.nd,$('q1').value)))&&loc($('f1').value,s.tong))
+    .map(s=>`<tr><td>${s.hang}</td><td>${s.stt}</td><td><details><summary>${esc(s.ten)}</summary>${s.l.map(x=>`<small>${t('week')} ${esc(x.tuan)}: ${esc(x.nd)} (${x.diem})</small>`).join('<br>')}</details></td><td>${mau(s.tru)}</td><td>${mau(s.cong)}</td><td>${mau(s.tong)}</td><td>${s.l.length}</td></tr>`);
+  $('r1').innerHTML=bang(['pos_','stt','name','minus','plus','total','count'],rows);
 }
-
-function moiBan(){
-  const t=$('loai').value, P=so($('P').value);
-  if(t==='bb') return 2;
-  if(t==='cn') return P;
-  return tron(Math.max(P/(chon.size||1),2));
-}
-
+const moiBan=()=>$('loai').value==='bb'?2:$('loai').value==='cn'?so($('P').value):tron(Math.max(so($('P').value)/(chon.size||1),2));
 function trang2(){
-  $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(s.ten)} ${ngauNhien.has(s.ten)?'<small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>đã đi ${s.lan}</small></span></label>`).join('');
-  $('kq').textContent=chon.size?`Đã chọn ${chon.size} bạn, mỗi bạn được +${moiBan()} điểm.`:'Nhập số bạn đi rồi bấm Bốc người đi. Bạn có thể tích hoặc bỏ tích để đổi người.';
-  $('ls').innerHTML=bang(['Ngày','Hoạt động','Người đi','Điểm/bạn',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(esc).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">Xoá</button></td></tr>`));
+  $('ds').innerHTML=uuTien().map(s=>`<label class="row"><input type="checkbox" value="${esc(s.ten)}" ${chon.has(s.ten)?'checked':''}><span>${s.stt}. ${esc(s.ten)}${ngauNhien.has(s.ten)?' <small>(random)</small>':''}</span><span style="margin-left:auto">${mau(s.du)} <small>${t('went')} ${s.lan}</small></span></label>`).join('');
+  $('kq').textContent=chon.size?`${t('picked')}: ${chon.size}. ${t('each')}: +${moiBan()}`:t('hint');
+  $('ls').innerHTML=bang(['date','aname','people','each',''],HD.map((h,i)=>`<tr><td>${esc(h.ngay)}</td><td>${esc(h.ten)}</td><td>${h.ds.map(esc).join(', ')}</td><td>${mau(h.diem)}</td><td><button data-xoa="${i}">${t('del')}</button></td></tr>`));
 }
-
 function trang3(){
   const q=$('q3').value, w=$('tuan').value;
-  const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q)));
-  const g={};
+  const l=D.logs.filter(x=>x.diem<0&&(!w||x.tuan===w)&&(khop(x.ten,q)||khop(x.nd,q))), g={};
   l.forEach(x=>{g[x.nd]??={n:0,d:0};g[x.nd].n++;g[x.nd].d+=x.diem});
-  $('loi').innerHTML=bang(['Loại lỗi','Số lần','Điểm trừ'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
-  $('ct').innerHTML=bang(['Họ và tên','Lỗi','Tuần','Điểm'],l.map(x=>`<tr><td>${esc(x.ten)}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
-  const k=$('khoi').value;
-  const c=D.lops.map(l=>{
-    let cong=0,tru=0;
-    Object.entries(D.tongHop[l.id]||{}).forEach(([t,v])=>{if(!w||t==='t'+w){cong+=+v.cong||0;tru+=+v.tru||0}});
-    return {lop:l.ten,cong,tru,tong:cong+tru};
-  }).sort((a,b)=>b.tong-a.tong).filter(x=>x.lop.startsWith(k));
-  $('lop').innerHTML=bang(['Hạng','Lớp','Cộng','Trừ','Tổng'],c.map(x=>`<tr class="${x.lop===LOP?'me':''}"><td>${c.findIndex(y=>y.tong===x.tong)+1}</td><td>${esc(x.lop)}</td><td>${tron(x.cong)}</td><td>${tron(x.tru)}</td><td>${mau(x.tong)}</td></tr>`));
+  $('loi').innerHTML=bang(['verr','times','minus'],Object.entries(g).sort((a,b)=>b[1].n-a[1].n).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.n}</td><td>${mau(v.d)}</td></tr>`));
+  $('ct').innerHTML=bang(['name','verr','week','pts'],l.map(x=>`<tr><td>${esc(x.ten)}</td><td>${esc(x.nd)}</td><td>${esc(x.tuan)}</td><td>${mau(x.diem)}</td></tr>`));
+  const c=D.lops.map(o=>{let cong=0,tru=0;
+    Object.entries(D.tongHop[o.id]||{}).forEach(([k,v])=>{if(!w||k==='t'+w){cong+=+v.cong||0;tru+=+v.tru||0}});
+    return {lop:o.ten,cong,tru,tong:cong+tru}}).sort((a,b)=>b.tong-a.tong);
+  $('lop').innerHTML=bang(['pos_','cl','plus','minus','total'],c.filter(x=>x.lop.startsWith($('khoi').value)).map(x=>`<tr class="${x.lop===LOP?'me':''}"><td>${c.findIndex(y=>y.tong===x.tong)+1}</td><td>${esc(x.lop)}</td><td>${tron(x.cong)}</td><td>${tron(x.tru)}</td><td>${mau(x.tong)}</td></tr>`));
 }
-
+const pool=()=>thongKe().filter(s=>loc($('nhom').value,s.du)).sort((a,b)=>a.stt-b.stt).map(s=>s.ten);
+function veVong(p=pool()){
+  const c=$('cv').getContext('2d'), R=180, n=p.length, g=2*Math.PI/n;
+  c.clearRect(0,0,360,360); $('so').textContent=`${t('inpool')}: ${n}`;
+  p.forEach((ten,i)=>{
+    const a=rot+i*g;
+    c.beginPath();c.moveTo(R,R);c.arc(R,R,R-2,a,a+g);
+    c.fillStyle=['#1b5e20','#388e3c','#5d9b35'][i===n-1&&i%3===0?1:i%3];c.fill();
+    c.save();c.translate(R,R);c.rotate(a+g/2);c.fillStyle='#fff';c.font="11px 'Be Vietnam Pro',sans-serif";c.textAlign='right';
+    c.fillText(ten.split(' ').slice(-2).join(' '),R-10,4);c.restore();
+  });
+}
+function quay(){
+  const p=pool(); if(!p.length||dangQuay) return;
+  const win=bocThat(p,Math.max(1,so($('K').value))), g=2*Math.PI/p.length;
+  const tu=rot%(2*Math.PI), den=-Math.PI/2-(p.indexOf(win[0])+.5)*g+14*Math.PI;
+  const lau=matchMedia('(prefers-reduced-motion:reduce)').matches?0:4500, bd=performance.now();
+  dangQuay=true; $('quay').disabled=true; $('win').innerHTML='';
+  const buoc=now=>{
+    const x=lau?Math.min(1,Math.max(0,now-bd)/lau):1;
+    rot=tu+(den-tu)*(1-(1-x)**4); veVong(p);
+    if(x<1) return requestAnimationFrame(buoc);
+    dangQuay=false; $('quay').disabled=false;
+    $('win').innerHTML=win.map(w=>`<li>${stt(w)}. ${esc(w)}</li>`).join('');
+  };
+  requestAnimationFrame(buoc);
+}
 function ve(){
   const cu=$('tuan').value;
-  $('tuan').innerHTML='<option value="">Cả năm</option>'+[...new Set([...D.logs.map(x=>x.tuan),...Object.values(D.tongHop).flatMap(o=>Object.keys(o).map(k=>k.slice(1)))])].sort((a,b)=>a-b).map(t=>`<option value="${esc(t)}">Tuần ${esc(t)}</option>`).join('');
+  const ws=[...new Set([...D.logs.map(x=>x.tuan),...Object.values(D.tongHop).flatMap(o=>Object.keys(o).map(k=>k.slice(1)))])].sort((a,b)=>a-b);
+  $('tuan').innerHTML=`<option value="">${t('year')}</option>`+ws.map(w=>`<option value="${esc(w)}">${t('week')} ${esc(w)}</option>`).join('');
   $('tuan').value=cu;
-  trang1();trang2();trang3();
+  $('nguon').textContent=st.k==='ok'?`${t('updated')} ${new Date(st.t).toLocaleString(lang?'en-GB':'vi-VN')}`:st.k==='fail'?`${t('fail')}: ${st.m}`:t('loading');
+  if(lech.length) $('nguon').textContent+=` · ${t('lech')}: ${lech.join(', ')}`;
+  trang1();trang2();trang3();if(!dangQuay)veVong();
 }
+function doiNgonNgu(n){
+  lang=n;ghi('lang',n);document.documentElement.lang=n?'en':'vi';
+  all('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  all('[data-p]').forEach(e=>e.placeholder=t(e.dataset.p));
+  all('[data-l]').forEach(b=>b.classList.toggle('on',+b.dataset.l===n));
+  ve();
+}
+let theme=doc('theme',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
+document.documentElement.dataset.theme=theme;
+$('theme').onclick=()=>{theme=theme==='dark'?'light':'dark';document.documentElement.dataset.theme=theme;ghi('theme',theme);veCo()};
+
+function veCo(){
+  const cv=$('co'), w=innerWidth, h=Math.max(innerHeight,screen.height), toi=theme==='dark', nen=toi?9:23, r=Math.random;
+  cv.width=w; cv.height=h;
+  const c=cv.getContext('2d'), g=c.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,`hsl(105,55%,${nen-4}%)`);g.addColorStop(.5,`hsl(98,55%,${nen+8}%)`);g.addColorStop(1,`hsl(110,60%,${nen-2}%)`);
+  c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0,sl=w*h/80;i<sl;i++){
+    const x=r()*w, y=r()*(h+40), d=12+r()*30, n=(r()-.45)*18;
+    c.strokeStyle=`hsl(${86+r()*34},${45+r()*30}%,${nen-7+r()*30}%)`;c.lineWidth=.6+r()*1.5;
+    c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+n*.2,y-d*.65,x+n,y-d);c.stroke();
+  }
+  c.fillStyle=toi?'#bcdcc0':'#f4fff2';
+  for(let i=0;i<w*h/20000;i++){const x=r()*w,y=r()*h;c.beginPath();c.arc(x,y,1.8,0,7);c.arc(x+4,y+1,1.5,0,7);c.fill()}
+}
+addEventListener('resize',()=>{if($('co').width!==innerWidth) veCo()});
+veCo();
+all('[data-l]').forEach(b=>b.onclick=()=>doiNgonNgu(+b.dataset.l));
 
 document.querySelector('nav').onclick=e=>{
-  const t=e.target.dataset.t; if(!t) return;
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
-  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));
+  const id=e.target.dataset.t; if(!id) return;
+  all('nav button').forEach(b=>b.classList.toggle('on',b===e.target));
+  all('section').forEach(s=>s.classList.toggle('on',s.id===id));
 };
 $('q1').oninput=$('f1').onchange=trang1;
 $('q3').oninput=$('tuan').onchange=$('khoi').onchange=trang3;
 $('loai').onchange=$('P').oninput=trang2;
-
+$('nhom').onchange=()=>{if(!dangQuay){$('win').innerHTML='';veVong()}};
+$('quay').onclick=quay;
 $('boc').onclick=()=>{
-  const n=Math.max(1,so($('N').value)), all=uuTien();
-  const viPham=all.filter(s=>s.du<0).slice(0,n);
-  const conLai=all.filter(s=>s.du>=0).map(s=>[Math.random(),s.ten]).sort((a,b)=>a[0]-b[0]).slice(0,n-viPham.length).map(x=>x[1]);
-  ngauNhien=new Set(conLai);
-  chon=new Set([...viPham.map(s=>s.ten),...conLai]);
-  trang2();
+  const n=Math.max(1,so($('N').value)), ds=uuTien(), vp=ds.filter(s=>s.du<0).slice(0,n);
+  const them=bocThat(ds.filter(s=>s.du>=0).map(s=>s.ten),n-vp.length);
+  ngauNhien=new Set(them);chon=new Set([...vp.map(s=>s.ten),...them]);trang2();
 };
 $('ds').onchange=e=>{e.target.checked?chon.add(e.target.value):chon.delete(e.target.value);trang2()};
+
 $('luu').onclick=()=>{
   const ten=$('ten').value.trim();
-  if(!ten||!chon.size||($('loai').value!=='bb'&&!so($('P').value))){$('kq').textContent='Cần có tên hoạt động, người đi và điểm P (nếu không phải hoạt động bắt buộc).';return}
+  if(!ten||!chon.size||($('loai').value!=='bb'&&!so($('P').value))){$('kq').textContent=t('need');return}
   HD.unshift({ten,ngay:$('ngay').value,ds:[...chon],diem:moiBan()});
-  ghi('hd',HD);chon.clear();ngauNhien.clear();$('ten').value='';trang2();
+  ghi('hd',HD);chon.clear();ngauNhien.clear();$('ten').value='';ve();
 };
 $('ls').onclick=e=>{
   const i=e.target.dataset.xoa;
-  if(i!==undefined&&confirm('Xoá hoạt động này?')){HD.splice(i,1);ghi('hd',HD);trang2()}
+  if(i!==undefined&&confirm(t('delq'))){HD.splice(i,1);ghi('hd',HD);ve()}
 };
+
 // Lưu tạm 10 phút để không làm tốn hạn mức đọc của web trường
 async function nap(ep){
   const c=doc('cache',null), con=c&&Date.now()-c.t<(ep?6e4:6e5);
-  $('nguon').textContent='Đang tải dữ liệu từ web trường…';
+  st={k:'loading'};ve();
   try{
     D=con?c.d:await taiDuLieuTruong();
     if(!con) ghi('cache',{t:Date.now(),d:D});
-    $('nguon').textContent='Dữ liệu web trường, lấy lúc '+new Date(con?c.t:Date.now()).toLocaleString('vi-VN');
+    st={k:'ok',t:con?c.t:Date.now()};
   }catch(e){
     if(c) D=c.d;
-    $('nguon').textContent='Không tải được dữ liệu: '+e.message+(c?' (đang hiện bản lưu cũ)':'');
+    st={k:'fail',m:e.message};
   }
+  D.logs.forEach(x=>{if(x.ten!==TT) x.ten=khopTen(x.ten)});
+  lech=[...new Set(D.logs.map(x=>x.ten).filter(x=>x!==TT&&!DS.includes(x)))];
   ve();
 }
 $('lam').onclick=()=>nap(true);
+doiNgonNgu(lang);
 nap();
 </script>
 </body>
