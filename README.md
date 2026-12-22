@@ -10,6 +10,14 @@
 
 ---
 
+## Interface Preview
+
+| Conduct Ranking & Violations | Activity Picker & Random Wheel |
+| :---: | :---: |
+| ![Dashboard View](assets/dashboard_view.png) | ![Wheel View](assets/wheel_view.png) |
+
+---
+
 ## Key Features
 
 - **Conduct Ranking:** Ranks every student by total points deducted across the school year, with interactive detail popups for individual breakdowns.
