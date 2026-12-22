@@ -1,54 +1,47 @@
-# Class 12 English 1: Conduct Score Tracker
+# thidua12av1
 
-A bilingual (Vietnamese and English) web app that turns my class's conduct records into something the whole class can read: who has lost the most points, which violations are the most common, how the class ranks against other classes, and who should join the next activity.
+![Stack](https://img.shields.io/badge/Frontend-Vanilla%20JS%20%7C%20HTML5%20%7C%20CSS3-1D1B17?style=flat-square)
+![Backend](https://img.shields.io/badge/Backend-Vercel%20Serverless%20%7C%20Upstash%20Redis-0070F3?style=flat-square)
+![Database](https://img.shields.io/badge/Data-Firebase%20Firestore%20(Read--Only)-4A7A43?style=flat-square)
 
-**Live site:** https://thidua12av1.vercel.app/
+**thidua12av1** is a bilingual (Vietnamese/English) conduct score tracker for Class 12 English 1 at Le Quy Don High School for the Gifted, built without third-party frontend frameworks. It transforms raw school competition records into a readable class dashboard—tracking point deductions, common violations, inter-class rankings, and fair student selection for school activities.
 
-Built by Dao Minh Hai, Class 12 English 1, Le Quy Don High School for the Gifted.
+**[Launch Live Web App](https://thidua12av1.vercel.app/)** *(Built by Dao Minh Hai; public read-only view with admin-protected activity management)*
 
-## Features
+---
 
-* **Ranking:** every student ranked by the total points deducted during the school year.
-* **Activities:** suggests classmates for school activities, starting with those who have lost the most points and picking at random once nobody is left. The activity history is shared with the whole class, and only the admin can add or delete entries.
-* **Violations:** violation types with search by name and a filter by week, each student's own list of violations and deductions, and the class's rank against other classes, filterable by grade.
-* **Wheel:** a random wheel that picks students from the whole class or by score criteria.
-* **Comfort:** Vietnamese and English switch (in English, names appear without diacritics and violation names are translated), light and dark theme, a popup with each student's details, and a responsive layout.
-* **Admin login:** protected by a password that never appears in the code.
+## Key Features
 
-## How it works
+- **Conduct Ranking:** Ranks every student by total points deducted across the school year, with interactive detail popups for individual breakdowns.
+- **Smart Activity Suggestions:** Recommends classmates for school activities by prioritizing students with the most deducted points, falling back to random selection once the pool is exhausted. Includes a class-wide shared activity log with admin-only add/delete controls.
+- **Violation Explorer & Class Standings:** Browse violation types with name search and weekly filters, inspect per-student deduction histories, and track the class's rank against other classes (filterable by grade).
+- **Random Picker Wheel:** Interactive wheel to select students either from the entire class or filtered by score criteria.
+- **Bilingual & Adaptive UI:** Instant Vietnamese/English toggle (English mode strips diacritics from student names and translates violation labels), Light/Dark themes, a custom canvas-drawn grass background, and a responsive layout.
 
-1. The page reads the class's conduct records from the school's competition database (Firebase Firestore: classes, weekly records and totals), then keeps only Class 12 English 1 and the current school year. The app only reads from it.
-2. Student names are normalised and matched to the class roster in `index.html`, so spelling variants (for example Hòa and Hoà, or shortened names) end up as one person.
-3. The shared activity history is stored in Upstash Redis through a Vercel serverless function, `api/hoatdong.js`. Reading is open. Adding or deleting needs the admin password, which is compared with a timing-safe hash, and 10 wrong attempts lock that address for 10 minutes.
+---
 
-## Tech stack
+## Technical Architecture & Security
 
-* Plain HTML, CSS and JavaScript in a single `index.html`, with no build step
-* Firebase JavaScript SDK v10, loaded from the CDN
-* Vercel serverless function (Node.js)
-* Upstash Redis (REST API)
-* A grass background drawn on a canvas
+- **Zero-Build Single-File Frontend (`index.html`):** Bundles all UI, state management, canvas rendering, and responsive layouts into a single HTML/CSS/Vanilla JS file, loading Firebase JavaScript SDK v10 directly via CDN.
+- **Read-Only Firestore Ingestion & Name Normalization:**
+  - Pulls competition data (classes, weekly records, and totals) strictly in read-only mode from Firebase Firestore, filtering for Class 12 English 1 and the current school year.
+  - Normalizes and maps raw student names against the class roster in `index.html` so spelling variants (e.g., `Hòa` vs. `Hoà`, or shortened names) consolidate accurately under one student.
+- **Serverless Activity API & Admin Auth (`api/hoatdong.js`):**
+  - Built as a Node.js Vercel Serverless Function backed by **Upstash Redis** over REST.
+  - Public read access for the shared activity history; write and delete operations require an admin password stored exclusively in environment variables.
+  - Verifies credentials using a timing-safe hash comparison and enforces rate-limiting that locks out an address for 10 minutes after 10 consecutive failed attempts.
 
-## Project structure
+---
+
+## Repository Structure
 
 ```text
 thidua12av1/
-├── index.html          # the whole front end
 ├── api/
-│   └── hoatdong.js     # serverless function for the shared activity history
-├── logo-truong.png     # school logo
-└── logo-lop.png        # class logo
-```
-
-## Setup and deployment
-
-1. Fork or clone this repository.
-2. In `index.html`, set `LOP` to your class name exactly as it appears in the school's records, and replace `DS_LOP` with your own class roster.
-3. Import the repository into Vercel.
-4. Add these environment variables in Vercel:
-   * `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (or `KV_REST_API_URL` and `KV_REST_API_TOKEN` if you add Upstash through the Vercel integration)
-   * `ADMIN_PASSWORD`
-5. Deploy.
+│   └── hoatdong.js     # Vercel serverless API for shared activity history, auth, and rate-limiting
+├── index.html          # Complete single-file frontend (UI, Firestore reader, canvas, wheel)
+├── logo-lop.png        # Class logo
+└── logo-truong.png     # School logo
 
 ## Data and privacy
 
